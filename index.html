@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatGPT 5.5 Clone</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" data-theme="dark">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-row">
+          <button class="icon-button menu-button" id="closeSidebar" aria-label="Close sidebar" title="Close sidebar">
+            <span aria-hidden="true">x</span>
+          </button>
+          <div class="brand-mark" aria-hidden="true">5.5</div>
+          <div>
+            <div class="brand-title">ChatGPT 5.5</div>
+            <div class="brand-subtitle">Local clone</div>
+          </div>
+        </div>
+
+        <button class="new-chat" id="newChat">
+          <span aria-hidden="true">+</span>
+          <span>New chat</span>
+        </button>
+
+        <div class="sidebar-section">
+          <div class="section-label">Conversations</div>
+          <div class="conversation-list" id="conversationList"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="footer-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+            <span aria-hidden="true">&#9680;</span>
+            <span>Theme</span>
+          </button>
+          <button class="footer-button" id="clearChats" aria-label="Clear conversations" title="Clear conversations">
+            <span aria-hidden="true">Del</span>
+            <span>Clear</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="chat-area">
+        <header class="topbar">
+          <button class="icon-button" id="openSidebar" aria-label="Open sidebar" title="Open sidebar">
+            <span aria-hidden="true">&#9776;</span>
+          </button>
+          <div class="model-control">
+            <label for="modelSelect">Model</label>
+            <select id="modelSelect">
+              <option value="gpt-5.5" data-reasoning="medium">GPT-5.5</option>
+              <option value="gpt-5.5" data-reasoning="high">GPT-5.5 Thinking</option>
+              <option value="gpt-5.4-mini" data-reasoning="low">GPT-5.5 Fast</option>
+            </select>
+          </div>
+          <div class="topbar-actions">
+            <button class="tool-button" id="copyLast" title="Copy last answer" aria-label="Copy last answer">
+              <span aria-hidden="true">Cp</span>
+            </button>
+            <button class="tool-button" id="exportChat" title="Export chat" aria-label="Export chat">
+              <span aria-hidden="true">&#8681;</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite"></section>
+
+        <section class="composer-wrap">
+          <div class="suggestions" id="suggestions" aria-label="Prompt suggestions"></div>
+          <form class="composer" id="chatForm">
+            <button class="tool-button attach-button" type="button" id="attachButton" aria-label="Attach file" title="Attach file">
+              <span aria-hidden="true">+</span>
+            </button>
+            <textarea
+              id="promptInput"
+              rows="1"
+              autocomplete="off"
+              placeholder="Message ChatGPT 5.5"
+              aria-label="Message ChatGPT 5.5"
+            ></textarea>
+            <button class="send-button" id="sendButton" type="submit" aria-label="Send message" title="Send message">
+              <span aria-hidden="true">&#8593;</span>
+            </button>
+          </form>
+          <div class="fine-print">Real answers use your local OpenAI API proxy.</div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
